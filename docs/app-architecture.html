@@ -961,6 +961,37 @@ Page ─┬─&lt; Banner                   ContactMessage &gt;─ User (replied
   <p class="muted">What has actually been built, newest first. Per the rule in §11, every change lands here.</p>
 
   <div class="modelcard">
+    <div class="mh"><span>2026-11-27 · Owner tweaks batch 2 + amendment money/claim fixes</span><span class="tbl">frontend · api · bookings</span></div>
+    <table>
+      <tr><td><b>FlowRail shows every detail (#2).</b> The booking-flow rail now lists the booker's name, email and
+      phone (from the stored contact), the pickup-sign name and driver notes, in both guest and signed-in states,
+      alongside the existing someone-else passenger rows. Totals only — no price breakdown.</td></tr>
+      <tr><td><b>Client address amendments (#5b).</b> The /account "Request changes" form carries the storefront
+      Places autocomplete (<code>AddressField</code>) prefilled with the booking's pickup/drop-off; changed addresses
+      go in the amend-request payload (backend re-measures + re-prices, already live). Drop-off hidden for hourly.</td></tr>
+      <tr><td><b>Instant-cancel copy (#4).</b> /account now matches the deployed auto-approve behaviour: button
+      "Cancel booking", confirm dialog explains the automatic in-window refund, result banner "Booking cancelled —
+      $X refunded". Out-of-window upcoming trips show "contact the office" instead of a dead request flow.
+      <code>BookingSerializer</code> gained <code>cancellation_deadline</code> so the client can tell the states apart.</td></tr>
+      <tr><td><b>Pending-change banner (minor A).</b> While a change request awaits review the banner lists the
+      requested fields (resolved OLD→NEW diff from the API) and "New total if approved: $X" — totals only.</td></tr>
+      <tr><td><b>Amendment money fix (bug 2).</b> <code>BookingAmendmentRequest.approve()</code> now syncs payments
+      when a reprice changes the total: the pending (awaiting-collection) <b>cash</b> payment row is updated to the
+      new total so Mark-cash-collected collects the right amount; already-settled payments are never rewritten —
+      the outstanding/refundable delta is recorded on the <code>BookingStatusChange</code> audit note. Tests in
+      <code>bookings/tests/test_amendment_request.py</code>.</td></tr>
+      <tr><td><b>Guest-booking claim (bug 3).</b> A <code>user_logged_in</code> receiver
+      (<code>bookings/receivers.py</code>, wired in <code>BookingsConfig.ready()</code>) attaches unclaimed guest
+      bookings (<code>customer</code> NULL, <code>guest_email</code> matching the account email, case-insensitive)
+      on every login path — register, password and one-time-code — so "create an account to track this ride" is
+      now true. Tests in <code>api/tests/test_guest_claim.py</code>.</td></tr>
+      <tr><td><b>Repo health.</b> Added the missing <code>notifications</code> 0008 merge migration (two parallel
+      0007 leaves were blocking <code>migrate</code>/pytest and would have failed the next backend deploy), and
+      updated the stale PATCH-cancel API test to the cancel-request contract.</td></tr>
+    </table>
+  </div>
+
+  <div class="modelcard">
     <div class="mh"><span>2026-11-27 · Daytime hero photos + account button legibility</span><span class="tbl">frontend</span></div>
     <table>
       <tr><td><b>Hero images.</b> The three night-time homepage hero photos were replaced with bright daytime
