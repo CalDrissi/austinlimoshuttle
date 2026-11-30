@@ -127,20 +127,20 @@ class TestManualBookingPersistsCityToCityMarker:
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("hours", ["1", "2", "2.99"])
-def test_manual_hourly_quote_requires_three_hours(vehicle, hours):
+@pytest.mark.parametrize("hours", ["1", "1.5", "1.99"])
+def test_manual_hourly_quote_requires_two_hours(vehicle, hours):
     from dashboard.views import _quote_manual
 
-    with pytest.raises(ValueError, match="at least 3 hours"):
+    with pytest.raises(ValueError, match="at least 2 hours"):
         _quote_manual("hourly", vehicle, pickup_at=NOON,
                       pickup_address="Austin", dropoff_address="",
                       hours=Decimal(hours), meet_and_greet=False)
 
 
 @pytest.mark.django_db
-def test_manual_hourly_form_requires_three_hours(vehicle):
+def test_manual_hourly_form_requires_two_hours(vehicle):
     from dashboard.forms import ManualBookingForm
 
-    form = ManualBookingForm(data={"trip_mode": "hourly", "hours": "2"})
+    form = ManualBookingForm(data={"trip_mode": "hourly", "hours": "1"})
     assert not form.is_valid()
-    assert "at least 3 hours" in str(form.errors["hours"])
+    assert "at least 2 hours" in str(form.errors["hours"])

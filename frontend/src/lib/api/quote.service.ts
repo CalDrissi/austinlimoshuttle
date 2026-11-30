@@ -18,7 +18,7 @@ export function quoteRequest(search: import("@/lib/booking/store").Search): Quot
     pickup_at: pickupIso(search),
     meet_and_greet: search.meetGreet,
     ...(search.tripType === "hourly"
-      ? { hours: String(search.hours ?? 3) }
+      ? { hours: String(search.hours ?? 2) }
       : { dropoff_address: search.dropoffAddress, ...(search.tripType === "city" ? { city_to_city: true } : {}) }),
   };
 }

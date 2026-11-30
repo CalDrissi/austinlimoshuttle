@@ -282,7 +282,7 @@ def _enforce_capacity(vehicle, passenger_count, luggage_count):
             value={
                 "pickup_address": "Downtown Austin, TX",
                 "pickup_at": "2026-09-01T19:00:00-05:00",
-                "hours": "3",
+                "hours": "2",
             },
         ),
     ],

@@ -29,7 +29,7 @@ function fromYmd(ymd: string): Date | undefined {
 }
 
 export default function TripEditor({ search, onClose }: { search: Search; onClose: () => void }) {
-  const [draft, setDraft] = useState({ ...search, hours: Math.max(3, search.hours ?? 3) });
+  const [draft, setDraft] = useState({ ...search, hours: Math.max(2, search.hours ?? 2) });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -66,7 +66,7 @@ export default function TripEditor({ search, onClose }: { search: Search; onClos
     </div>
     <AddressField label="Pickup" value={draft.pickupAddress} onChange={(pickupAddress) => update({ pickupAddress, pickupCoordinates: undefined })} placeholder="Pickup address" />
     {draft.tripType !== "hourly" ? <AddressField label="Drop-off" value={draft.dropoffAddress} onChange={(dropoffAddress) => update({ dropoffAddress, dropoffCoordinates: undefined })} placeholder="Drop-off address" /> :
-      <label>Hours<select className="form-control" value={draft.hours ?? 3} onChange={(e) => update({ hours: Number(e.target.value) })}>{Array.from({length:22}, (_, i) => <option key={i} value={i+3}>{i+3}</option>)}</select></label>}
+      <label>Hours<select className="form-control" value={draft.hours ?? 2} onChange={(e) => update({ hours: Number(e.target.value) })}>{Array.from({length:23}, (_, i) => <option key={i} value={i+2}>{i+2}</option>)}</select></label>}
     <div className="mm-editor-date">
       <span className="mm-editor-label" id="trip-editor-date-label">Date</span>
       <button type="button" ref={dateButtonRef} className="form-control mm-editor-date-btn" aria-labelledby="trip-editor-date-label"

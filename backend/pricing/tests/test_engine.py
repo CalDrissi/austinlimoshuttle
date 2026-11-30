@@ -264,9 +264,9 @@ class TestInputValidation:
             quote(business_class, pickup_at=austin(2026, 6, 1, 12),
                   distance_miles=Decimal("-5"))
 
-    @pytest.mark.parametrize("hours", ["0", "1", "2", "2.99"])
-    def test_rejects_under_three_hours(self, business_class, settings_obj, hours):
-        with pytest.raises(QuoteError, match="at least 3 hours"):
+    @pytest.mark.parametrize("hours", ["0", "1", "1.99"])
+    def test_rejects_under_two_hours(self, business_class, settings_obj, hours):
+        with pytest.raises(QuoteError, match="at least 2 hours"):
             quote(business_class, pickup_at=austin(2026, 6, 1, 12), hours=Decimal(hours))
 
     def test_vehicle_without_bands_cannot_be_quoted(self, settings_obj, db):

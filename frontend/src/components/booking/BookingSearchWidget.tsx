@@ -218,8 +218,8 @@ const TABS: [TripType, string][] = [
   ["city", "City to city"],
 ];
 
-// Hourly hire runs 3–24 hours; 3 is the business minimum.
-const HOUR_OPTIONS = Array.from({ length: 22 }, (_, i) => i + 3);
+// Hourly hire runs 2–24 hours; 2 is the business minimum.
+const HOUR_OPTIONS = Array.from({ length: 23 }, (_, i) => i + 2);
 
 /** Our mark for the expanded panel's idle state (original art). */
 function BrandMark() {
@@ -247,7 +247,7 @@ export default function BookingSearchWidget({ preselectedVehicleId = null }: { p
   const [pickupCoordinates, setPickupCoordinates] = useState<{ lat: number; lng: number }>();
   const [dropoffCoordinates, setDropoffCoordinates] = useState<{ lat: number; lng: number }>();
   const locationVersion = useRef({ pickup: 0, dropoff: 0 });
-  const [hours, setHours] = useState("3");
+  const [hours, setHours] = useState("2");
   const [meetGreet, setMeetGreet] = useState(false);
   const [error, setError] = useState("");
 
