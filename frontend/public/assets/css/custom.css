@@ -270,6 +270,11 @@ img {
 .mm-ride-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .mm-ride .route { font-size: 15px; font-weight: 700; }
 .mm-ride .meta { font-size: 13px; color: #6b7280; margin-top: 4px; }
+/* The AddressField inside the account's amend form: .search-input is only
+   styled under .mm-trip-editor, so here it rendered as a bare unstyled input. */
+.mm-ride .search-inputs { position: relative; margin-bottom: 4px; }
+.mm-ride .search-input { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
+.mm-ride .mm-dropdown { width: 100%; min-width: 0; z-index: 30; }
 .mm-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
 .mm-badge.confirmed { background: #e7f4ee; color: #0e5a43; }
 .mm-badge.pending { background: #fdf3d7; color: #946a00; }

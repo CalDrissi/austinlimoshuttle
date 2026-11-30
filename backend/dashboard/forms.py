@@ -111,6 +111,8 @@ class ManualBookingForm(BootstrapFormMixin, forms.ModelForm):
             "pickup_at": forms.DateTimeInput(
                 attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M",
             ),
+            "pickup_address": forms.TextInput(attrs={"class": "form-control-lg"}),
+            "dropoff_address": forms.TextInput(attrs={"class": "form-control-lg"}),
             "notes": forms.Textarea(attrs={"rows": 3}),
         }
 
@@ -180,6 +182,8 @@ class BookingEditForm(BootstrapFormMixin, forms.ModelForm):
             "pickup_at": forms.DateTimeInput(
                 attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M",
             ),
+            "pickup_address": forms.TextInput(attrs={"class": "form-control-lg"}),
+            "dropoff_address": forms.TextInput(attrs={"class": "form-control-lg"}),
             "notes": forms.Textarea(attrs={"rows": 3}),
         }
 
