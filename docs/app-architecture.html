@@ -961,6 +961,31 @@ Page ─┬─&lt; Banner                   ContactMessage &gt;─ User (replied
   <p class="muted">What has actually been built, newest first. Per the rule in §11, every change lands here.</p>
 
   <div class="modelcard">
+    <div class="mh"><span>2026-11-30 · Confirmed backlog batch: 2-hour hourly minimum, passenger-name labels, address inputs, class-name seed</span><span class="tbl">pricing · api · dashboard · bookings · fleet · frontend</span></div>
+    <table>
+      <tr><td><b>Hourly minimum 3h → 2h (item 1).</b> Every enforcement and UI surface moved together:
+      <code>pricing/engine.py</code> (QuoteError), <code>api/serializers.py</code> <code>min_value</code>,
+      dashboard create form/view, the API docs example, the storefront widget + trip editor hour pickers
+      (now 2–24) and the quote-request fallback. Tests that pinned 3 updated in pricing, dashboard and api.</td></tr>
+      <tr><td><b>"Pickup sign/placard" labelled "Passenger name" (item 4).</b> Labels only — the column stays
+      <code>pickup_sign</code> (the help-text migration <code>bookings/0012</code> is a SQL no-op). Covers the
+      extras step, FlowRail (which now renders ONE passenger-name row instead of a Passenger + Pickup-sign pair),
+      /account amend form, amendment-email field labels, back-office create/edit forms (was "Customer name";
+      the copy-to-<code>guest_name</code> behaviour is unchanged), booking detail, dispatch table, admin fieldset,
+      PDF and all email templates. Extras step prefills the sign from the step-1 passenger name when booking for
+      someone else (entered once, still editable), and an edited sign wins at checkout.</td></tr>
+      <tr><td><b>Big address inputs (item 5).</b> Root cause on /account: <code>.search-input</code> was only styled
+      under <code>.mm-trip-editor</code>, so the amend form's autocomplete rendered as a bare input. New scoped
+      <code>.mm-ride</code> rules in <code>custom.css</code> (48px min-height, full-width anchored dropdown).
+      Back-office create/edit pickup/drop-off inputs are now <code>form-control-lg</code>.</td></tr>
+      <tr><td><b>Fleet seed uses the confirmed class names (item 3, code half).</b> <code>fleet/0003</code> seeds
+      First Class SUV / Business SUV / Business Class Sedan / Sprinter Van / Stretch Limousine (slugs unchanged);
+      new <code>fleet/0005</code> renames existing rows only while they still carry the old seed name, so it is a
+      no-op on databases already renamed by hand (prod is handled separately).</td></tr>
+    </table>
+  </div>
+
+  <div class="modelcard">
     <div class="mh"><span>2026-11-27 · Owner tweaks batch 2 + amendment money/claim fixes</span><span class="tbl">frontend · api · bookings</span></div>
     <table>
       <tr><td><b>FlowRail shows every detail (#2).</b> The booking-flow rail now lists the booker's name, email and
