@@ -94,7 +94,7 @@ class ManualBookingForm(BootstrapFormMixin, forms.ModelForm):
             "meet_and_greet", "driver", "status", "notes",
         ]
         labels = {
-            "pickup_sign": "Customer name",
+            "pickup_sign": "Passenger name",
             "guest_phone": "Customer phone",
             "guest_email": "Customer email",
             "pickup_at": "Pickup date & time",
@@ -102,7 +102,7 @@ class ManualBookingForm(BootstrapFormMixin, forms.ModelForm):
             "notes": "Notes for the driver",
         }
         help_texts = {
-            "pickup_sign": "Who the ride is for -- shown to the driver.",
+            "pickup_sign": "Who the ride is for -- shown on the driver's pickup sign.",
             "dropoff_address": "The drop-off address (transfer and city-to-city).",
             "hours": "By-the-hour only.",
             "guest_email": "Optional -- the receipt is emailed here if given.",
@@ -169,7 +169,7 @@ class BookingEditForm(BootstrapFormMixin, forms.ModelForm):
             "meet_and_greet", "total", "notes",
         ]
         labels = {
-            "pickup_sign": "Customer name",
+            "pickup_sign": "Passenger name",
             "guest_phone": "Customer phone",
             "guest_email": "Customer email",
             "pickup_at": "Pickup date & time",

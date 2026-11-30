@@ -98,16 +98,19 @@ export default function FlowRail({ step, cta, bookers, stickyExtra }: {
       <Fact label="Passengers · luggage">
         {trip.passengerCount}{vehicle?.passenger_capacity ? ` / ${vehicle.passenger_capacity} seats` : ""} · {trip.luggageCount}{vehicle?.luggage_capacity ? ` / ${vehicle.luggage_capacity} bags` : ""}
       </Fact>
-      {trip.forSomeoneElse && (
+      {/* One passenger-name row: the sign (prefilled from the passenger on the
+          extras step) wins when set, so the two never render as separate rows. */}
+      {trip.forSomeoneElse ? (
         <>
-          <Fact label="Passenger">{trip.passengerName || "Not entered"}</Fact>
+          <Fact label="Passenger name">{trip.pickupSign || trip.passengerName || "Not entered"}</Fact>
           {trip.passengerPhone && <Fact label="Passenger phone">{trip.passengerPhone}</Fact>}
         </>
+      ) : (
+        trip.pickupSign && <Fact label="Passenger name">{trip.pickupSign}</Fact>
       )}
       {contact.name && <Fact label="Booker">{contact.name}</Fact>}
       {contact.email && <Fact label="Email">{contact.email}</Fact>}
       {contact.phone && <Fact label="Phone">{contact.phone}</Fact>}
-      {trip.pickupSign && <Fact label="Pickup sign">{trip.pickupSign}</Fact>}
       {trip.notes && <Fact label="Notes">{trip.notes}</Fact>}
     </div>
   );

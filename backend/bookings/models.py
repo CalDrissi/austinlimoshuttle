@@ -154,7 +154,8 @@ class Booking(models.Model):
 
     flight_number = models.CharField(max_length=32, blank=True)
     pickup_sign = models.CharField(
-        max_length=120, blank=True, help_text="Name shown on the placard.",
+        max_length=120, blank=True,
+        help_text="Passenger name — shown on the driver's pickup sign.",
     )
     meet_and_greet = models.BooleanField(default=False)
     notes = models.TextField(blank=True, help_text="Customer instructions.")
@@ -167,7 +168,7 @@ class Booking(models.Model):
     guest_name = models.CharField(
         max_length=150, blank=True,
         help_text="Contact name for a booking made without an account. Distinct "
-                  "from pickup_sign, which is what the driver's placard shows.",
+                  "from pickup_sign, the passenger name on the driver's pickup sign.",
     )
     guest_phone = models.CharField(max_length=32, blank=True)
 
@@ -523,7 +524,7 @@ AMENDABLE_FIELDS = (
 AMENDMENT_FIELD_LABELS = {
     "passenger_count": "Passengers",
     "luggage_count": "Luggage",
-    "pickup_sign": "Pickup sign",
+    "pickup_sign": "Passenger name",
     "notes": "Notes",
     "phone": "Contact phone",
     "pickup_at": "Pickup time",

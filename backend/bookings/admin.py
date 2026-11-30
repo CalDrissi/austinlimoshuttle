@@ -95,7 +95,7 @@ class BookingAdmin(admin.ModelAdmin):
         }),
         ("Party", {"fields": ("customer", "passenger_count", "luggage_count")}),
         ("Vehicle & driver", {"fields": ("vehicle", "vehicle_name_snapshot", "driver")}),
-        ("Airport", {"fields": ("pickup_sign", "meet_and_greet")}),
+        ("Passenger", {"fields": ("pickup_sign", "meet_and_greet")}),
         ("Fare", {
             "fields": ("subtotal", "surcharge_total", "tax", "total", "currency"),
             "description": "Computed by the pricing engine. See the breakdown below.",

@@ -131,7 +131,8 @@ function PaymentForm({ cardEnabled }: { cardEnabled: boolean }) {
       if (!reference) {
         // Booking for someone else: the passenger's name goes on the driver's
         // pickup sign and their phone into the notes (the booker stays the contact).
-        const pickupSign = trip.forSomeoneElse && trip.passengerName ? trip.passengerName : trip.pickupSign;
+        // An explicitly edited sign (prefilled on the extras step) wins.
+        const pickupSign = trip.pickupSign || (trip.forSomeoneElse ? trip.passengerName : "");
         const notes = [
           trip.notes,
           trip.forSomeoneElse && trip.passengerPhone ? `Passenger phone: ${trip.passengerPhone}` : "",

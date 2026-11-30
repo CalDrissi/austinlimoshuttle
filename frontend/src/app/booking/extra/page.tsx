@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { quoteService, quoteRequest } from "@/lib/api/quote.service";
 import { useRouter } from "next/navigation";
@@ -33,6 +33,17 @@ export default function BookingExtraPage() {
   useEffect(() => {
     if (hydrated && !quote) router.replace("/booking/vehicle");
   }, [hydrated, quote, router]);
+
+  // Booking for someone else: the passenger name was already entered on step 1 —
+  // prefill the sign once so it isn't asked for twice (still editable here).
+  const signPrefilled = useRef(false);
+  useEffect(() => {
+    if (!hydrated || signPrefilled.current) return;
+    signPrefilled.current = true;
+    if (trip.forSomeoneElse && trip.passengerName && !trip.pickupSign) {
+      setTrip({ pickupSign: trip.passengerName });
+    }
+  }, [hydrated, trip, setTrip]);
   if (!hydrated || !quote) return null;
 
   const vehicle = vehicles?.find((v) => v.id === quote.vehicle_id);
@@ -91,7 +102,7 @@ export default function BookingExtraPage() {
                   {lugOver && <div className="text-14" style={{ color: "#c0392b", marginTop: 4 }}>Max {maxLug} bags for {quote.vehicle_name} — choose a larger vehicle.</div>}
                 </div>
                 <div className="col-6 mb-20">
-                  <label className="text-14 color-grey">Name on pickup sign (optional)</label>
+                  <label className="text-14 color-grey">Passenger name (shown on the pickup sign)</label>
                   <input type="text" className="form-control" value={trip.pickupSign ?? ""}
                     onChange={(e) => setTrip({ pickupSign: e.target.value })} />
                 </div>

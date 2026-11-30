@@ -168,7 +168,7 @@ function RideCard({ b, onCancel, onAmend, userPhone }: {
           <div className="col-6 mb-15"><label className="text-14 color-grey">Passengers</label><input type="number" min={1} className="form-control" value={f.passenger_count} onChange={(e) => setF({ ...f, passenger_count: Math.max(1, Number(e.target.value)) })} /></div>
           <div className="col-6 mb-15"><label className="text-14 color-grey">Luggage</label><input type="number" min={0} className="form-control" value={f.luggage_count} onChange={(e) => setF({ ...f, luggage_count: Math.max(0, Number(e.target.value)) })} /></div>
           <div className="col-6 mb-15"><label className="text-14 color-grey">Contact phone</label><input type="tel" className="form-control" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
-          <div className="col-12 mb-15"><label className="text-14 color-grey">Name on pickup sign</label><input className="form-control" value={f.pickup_sign} onChange={(e) => setF({ ...f, pickup_sign: e.target.value })} /></div>
+          <div className="col-12 mb-15"><label className="text-14 color-grey">Passenger name</label><input className="form-control" value={f.pickup_sign} onChange={(e) => setF({ ...f, pickup_sign: e.target.value })} /></div>
           <div className="col-12 mb-15"><label className="text-14 color-grey">Notes for the driver</label><textarea className="form-control" rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></div>
           {err && <div className="col-12"><p role="alert" className="text-14" style={{ color: "#c0392b" }}>{err}</p></div>}
           <div className="col-12" style={{ display: "flex", gap: 8 }}>

@@ -617,9 +617,9 @@ def booking_create(request):
                         customer, new_customer = _resolve_customer(cd)
                         booking.customer = customer
                         if customer is None:
-                            # The form's "Customer name" field is pickup_sign;
+                            # The form's "Passenger name" field is pickup_sign;
                             # keep the booker's name queryable for account-less
-                            # bookings (customer_name never reads the placard).
+                            # bookings (customer_name never reads the sign).
                             booking.guest_name = booking.pickup_sign
                         booking.trip_type = (
                             Booking.TripType.HOURLY if mode == "hourly"
