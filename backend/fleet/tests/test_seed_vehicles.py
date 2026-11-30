@@ -10,11 +10,11 @@ import pytest
 from fleet.models import Vehicle
 
 SEEDED = {
-    "cadillac-escalade": ("Cadillac Escalade", 6, 6, 1),
-    "chevrolet-suburban": ("Chevrolet Suburban", 7, 7, 2),
-    "mercedes-e-class": ("Mercedes-Benz E-Class", 3, 3, 3),
-    "mercedes-sprinter": ("Mercedes-Benz Sprinter", 12, 12, 4),
-    "chrysler-300-limo": ("Chrysler 300 Stretch Limo", 8, 4, 5),
+    "cadillac-escalade": ("First Class SUV", 6, 6, 1),
+    "chevrolet-suburban": ("Business SUV", 7, 7, 2),
+    "mercedes-e-class": ("Business Class Sedan", 3, 3, 3),
+    "mercedes-sprinter": ("Sprinter Van", 12, 12, 4),
+    "chrysler-300-limo": ("Stretch Limousine", 8, 4, 5),
 }
 
 

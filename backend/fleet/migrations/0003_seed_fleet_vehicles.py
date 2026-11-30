@@ -20,7 +20,7 @@ SEED_IMAGE_DIR = Path(__file__).resolve().parent.parent / "seed_images"
 VEHICLES = [
     {
         "slug": "cadillac-escalade",
-        "name": "Cadillac Escalade",
+        "name": "First Class SUV",
         "image": "cadillac-escalade.webp",
         "passenger_capacity": 6,
         "luggage_capacity": 6,
@@ -36,7 +36,7 @@ VEHICLES = [
     },
     {
         "slug": "chevrolet-suburban",
-        "name": "Chevrolet Suburban",
+        "name": "Business SUV",
         "image": "chevrolet-suburban.webp",
         "passenger_capacity": 7,
         "luggage_capacity": 7,
@@ -52,7 +52,7 @@ VEHICLES = [
     },
     {
         "slug": "mercedes-e-class",
-        "name": "Mercedes-Benz E-Class",
+        "name": "Business Class Sedan",
         "image": "mercedes-e-class.webp",
         "passenger_capacity": 3,
         "luggage_capacity": 3,
@@ -68,7 +68,7 @@ VEHICLES = [
     },
     {
         "slug": "mercedes-sprinter",
-        "name": "Mercedes-Benz Sprinter",
+        "name": "Sprinter Van",
         "image": "mercedes-sprinter.webp",
         "passenger_capacity": 12,
         "luggage_capacity": 12,
@@ -84,7 +84,7 @@ VEHICLES = [
     },
     {
         "slug": "chrysler-300-limo",
-        "name": "Chrysler 300 Stretch Limo",
+        "name": "Stretch Limousine",
         "image": "chrysler-300-limo.webp",
         "passenger_capacity": 8,
         "luggage_capacity": 4,
